@@ -12,6 +12,7 @@ int main(){
         //inputs
         int count=0;
         bool flag=true;
+        bool flag3=false;
         bool flag2=true;
         for(int i=0;i<n-1;i++){
             if(s[i]=='1'){
