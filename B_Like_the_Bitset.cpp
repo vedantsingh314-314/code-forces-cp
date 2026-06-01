@@ -8,6 +8,7 @@ int main(){
         cin>>n>>k;
         string s;
         cin>>s;
+        string k;
         //inputs
         int count=0;
         bool flag=true;
