@@ -14,17 +14,27 @@ using namespace std;
 
 const int MOD = 1e9 + 7;
 const ll INF = 1e18;
-bool notpossible(vi nums,int mid){
-    bool flag=true;
-    for(int i=0;i<nums.size();i++){
-        if(nums[i]==mid || ((nums[i]+1)/2 )>mid){
-            flag=false;
+bool isPossible(vector<int>& a, int mex) {
+    multiset<int> st(a.begin(), a.end());
+
+    for (int k = 0; k < mex; k++) {
+        auto it = st.find(k);
+
+        if (it != st.end()) {
+            st.erase(it);
+            continue;
         }
+
+        it = st.lower_bound(2 * k + 1);
+
+        if (it == st.end()) {
+            return false;
+        }
+
+        st.erase(it);
     }
-    if(flag==false){
-        if(mid>=nums.size()) flag=true;
-    }
-    return flag;
+
+    return true;
 }
 void solve() {
     int n;
